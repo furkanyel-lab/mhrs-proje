@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Hazırlık') {
+            steps {
+                echo 'Kodlar GitHub/GitLab üzerinden çekiliyor...'
+            }
+        }
+        stage('Docker Paketleme') {
+            steps {
+                echo 'Docker imajı oluşturuluyor...'
+                sh 'docker-compose build'
+            }
+        }
+        stage('Sunucuya Yükleme (Deploy)') {
+            steps {
+                echo 'Uygulama Ubuntu Server üzerinde ayağa kalkıyor...'
+                sh 'docker-compose up -d'
+            }
+        }
+    }
+}
